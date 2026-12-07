@@ -4,9 +4,10 @@ import { ReactNode, useEffect, useState } from "react";
 
 type ScrollNavbarProps = {
   children: ReactNode;
+  isProductPage: boolean;
 };
 
-export const ScrollNavbar = ({ children }: ScrollNavbarProps) => {
+export const ScrollNavbar = ({ children, isProductPage }: ScrollNavbarProps) => {
   const [scrollY, setScrollY] = useState(0);
 
   const opacity = 0.3 + Math.min(scrollY / 100, 1) * 0.5;
@@ -26,7 +27,11 @@ export const ScrollNavbar = ({ children }: ScrollNavbarProps) => {
   return (
     <div
       className="fixed top-0 z-50 flex h-16 w-full items-center px-4 backdrop-blur-sm md:h-20 md:justify-center"
-      style={{ backgroundColor: `rgba(255, 255, 255, ${opacity})` }}
+      style={{
+        backgroundColor: isProductPage
+          ? `rgba(165, 190, 205, ${opacity})`
+          : `rgba(255, 255, 255, ${opacity})`,
+      }}
     >
       {children}
     </div>

@@ -46,6 +46,16 @@
     "backgroundImageAlt": "Newsletter background image"
   },
   "product": {
-    "addToBag": "Add to bag"
+    "addToBag": "Add to bag",
+    "color": "Color",
+    "size": "Size",
+    "quantity": "Quantity",
+    "productDetails": "Product details",
+    "careGuide": "Care guide",
+    "careInstructions": "Wash at 30°C. Do not tumble dry."
+  },
+  "relatedProducts": {
+    "title": "You may also like",
+    "viewProduct": "View product"
   }
 }
