@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { UserRound, ShoppingBasket, Menu } from "lucide-react";
@@ -6,19 +9,25 @@ import { ScrollNavbar } from "./ScrollNavbar";
 import en from "../../i18n/local/en.json";
 
 export const Header = () => {
+  const pathname = usePathname();
+
+  const isProductPage = pathname.startsWith("/shop/");
+
   return (
-    <header className="relative h-75 sm:h-100 lg:h-137.5">
-      <ScrollNavbar>
+    <header
+      className={isProductPage ? "relative h-16 md:h-20" : "relative h-75 sm:h-100 lg:h-137.5"}
+    >
+      <ScrollNavbar isProductPage={isProductPage}>
         <nav className="text-navy flex gap-8">
           <ul className="hidden items-center gap-8 font-semibold md:flex">
             <li>
-              <a href="/shop">{en.navigation.shop}</a>
+              <Link href="/">{en.navigation.shop}</Link>
             </li>
             <li>
-              <a href="/about">{en.navigation.about}</a>
+              <Link href="/about">{en.navigation.about}</Link>
             </li>
             <li>
-              <a href="/contact">{en.navigation.contact}</a>
+              <Link href="/contact">{en.navigation.contact}</Link>
             </li>
           </ul>
 
@@ -53,15 +62,17 @@ export const Header = () => {
         </Link>
       </ScrollNavbar>
 
-      <div className="relative h-full w-full overflow-hidden">
-        <Image
-          src="/images/hero-banner-5.webp"
-          alt=""
-          fill
-          priority
-          className="object-cover object-[center_75%]"
-        />
-      </div>
+      {!isProductPage && (
+        <div className="relative h-full w-full overflow-hidden">
+          <Image
+            src="/images/hero-banner-5.webp"
+            alt=""
+            fill
+            priority
+            className="object-cover object-[center_75%]"
+          />
+        </div>
+      )}
     </header>
   );
 };

@@ -19,7 +19,7 @@
     "image": "W345bag-1.webp",
     "description": "A practical everyday bag made from 100% recycled cotton with a washed finish. Featuring sturdy double-stitched seams and long handles, it can be comfortably carried by hand or over the shoulder.",
     "colors": ["Light Blue"],
-    "sizes": []
+    "sizes": ["one size"]
   },
   {
     "id": 3,
@@ -30,7 +30,7 @@
     "image": "socks.webp",
     "description": "High-cut socks with elastic ribbed cuffs and WAVE MIND embroidery.",
     "colors": ["White", "Black"],
-    "sizes": []
+    "sizes": ["38-42", "43-46"]
   },
   {
     "id": 4,
@@ -52,7 +52,7 @@
     "image": "W345bag-2.webp",
     "description": "A practical everyday bag made from 100% recycled cotton with a washed finish. Featuring sturdy double-stitched seams and long handles, it can be comfortably carried by hand or over the shoulder.",
     "colors": ["Vintage Oxblood"],
-    "sizes": []
+    "sizes": ["one size"]
   },
   {
     "id": 6,
