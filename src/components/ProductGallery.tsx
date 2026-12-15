@@ -8,6 +8,7 @@ type ProductGalleryProps = {
     name: string;
   };
 };
+
 export const ProductGallery = ({ product }: ProductGalleryProps) => {
   return (
     <div className="flex w-full flex-col-reverse gap-4 lg:scale-110 lg:flex-row lg:items-stretch lg:gap-5 lg:self-center">

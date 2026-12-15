@@ -1,7 +1,6 @@
-import { ColorSwatch } from "@/components/ColorSwatch";
+import { ColorSelector } from "@/components/ColorSelector";
 import { ProductSize } from "@/components/ProductSize";
 import { ProductQuantity } from "@/components/ProductQuantity";
-import { Button } from "@/components/Button";
 import en from "../../i18n/local/en.json";
 
 type ProductInfoProps = {
@@ -24,7 +23,7 @@ export const ProductInfo = ({ product }: ProductInfoProps) => {
       <div className="mb-6 flex items-start gap-8">
         <div>
           <p className="mb-3 text-sm font-medium">{en.product.color}</p>
-          <ColorSwatch colors={product.colors} />
+          <ColorSelector colors={product.colors} />
         </div>
 
         <div>
@@ -40,9 +39,12 @@ export const ProductInfo = ({ product }: ProductInfoProps) => {
         </div>
       )}
 
-      <Button variant="addToBag" type="button">
+      <button
+        type="button"
+        className="h-12 w-full cursor-pointer rounded-lg bg-[#193247] px-6 text-sm font-medium text-white"
+      >
         {en.product.addToBag}
-      </Button>
+      </button>
 
       <div className="mt-8 border-t border-gray-300 pt-4">
         <h2 className="mb-3 text-base font-medium">{en.product.productDetails}</h2>

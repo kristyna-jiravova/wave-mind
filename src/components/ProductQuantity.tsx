@@ -3,8 +3,6 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 
-import { Button } from "./Button";
-
 export const ProductQuantity = () => {
   const [quantity, setQuantity] = useState(1);
 
@@ -20,15 +18,23 @@ export const ProductQuantity = () => {
 
   return (
     <div className="flex w-fit items-center rounded-lg border border-gray-300">
-      <Button variant="quantity" type="button" onClick={handleDecrease}>
+      <button
+        type="button"
+        onClick={handleDecrease}
+        className="text-navy flex size-9 items-center justify-center transition-colors hover:bg-gray-100"
+      >
         <Minus size={16} />
-      </Button>
+      </button>
 
       <span className="min-w-6 text-center">{quantity}</span>
 
-      <Button variant="quantity" type="button" onClick={handleIncrease}>
+      <button
+        type="button"
+        onClick={handleIncrease}
+        className="text-navy flex size-9 items-center justify-center transition-colors hover:bg-gray-100"
+      >
         <Plus size={16} />
-      </Button>
+      </button>
     </div>
   );
 };

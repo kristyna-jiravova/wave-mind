@@ -7,6 +7,7 @@ import { UserRound, ShoppingBasket, Menu } from "lucide-react";
 
 import { ScrollNavbar } from "./ScrollNavbar";
 import en from "../../i18n/local/en.json";
+import { cn } from "@/lib/utils";
 
 export const Header = () => {
   const pathname = usePathname();
@@ -14,9 +15,7 @@ export const Header = () => {
   const isProductPage = pathname.startsWith("/shop/");
 
   return (
-    <header
-      className={isProductPage ? "relative h-16 md:h-20" : "relative h-75 sm:h-100 lg:h-137.5"}
-    >
+    <header className={cn("relative", isProductPage ? "h-16 md:h-20" : "h-75 sm:h-100 lg:h-137.5")}>
       <ScrollNavbar isProductPage={isProductPage}>
         <nav className="text-navy flex gap-8">
           <ul className="hidden items-center gap-8 font-semibold md:flex">

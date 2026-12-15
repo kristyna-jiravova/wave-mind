@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Button } from "./Button";
+import { cn } from "@/lib/utils";
 
 type ProductSizeProps = {
   sizes: string[];
@@ -14,16 +14,20 @@ export const ProductSize = ({ sizes }: ProductSizeProps) => {
   return (
     <div className="flex gap-3">
       {sizes.map((size) => (
-        <Button
+        <button
           key={size}
-          variant="sizeSwatch"
           type="button"
           aria-pressed={selectedSize === size}
-          className={selectedSize === size ? "bg-navy! border-navy! text-white!" : ""}
           onClick={() => setSelectedSize(size)}
+          className={cn(
+            "h-9 min-w-12 cursor-pointer rounded-md border px-3 text-sm transition-colors",
+            selectedSize === size
+              ? "border-navy bg-navy text-white"
+              : "text-navy hover:border-navy border-gray-300 bg-white",
+          )}
         >
           {size}
-        </Button>
+        </button>
       ))}
     </div>
   );

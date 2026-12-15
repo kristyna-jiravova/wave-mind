@@ -4,15 +4,18 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import products from "@/data/products.json";
-import { Button } from "./Button";
 
 export const Carousel = () => {
   return (
     <div className="relative mx-auto mt-10 mb-10 max-w-6xl md:mt-20 md:mb-20">
       <div className="absolute top-1/2 left-0 z-10 hidden -translate-y-1/2 md:block">
-        <Button variant="circle" type="button" aria-label="Previous product">
+        <button
+          type="button"
+          aria-label="Previous product"
+          className="bg-navy flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-white transition-colors duration-300 hover:bg-white/85 hover:text-[#193247]"
+        >
           <ChevronLeft />
-        </Button>
+        </button>
       </div>
       <div className="px-8">
         <div className="flex snap-x snap-mandatory overflow-x-auto">
@@ -34,9 +37,13 @@ export const Carousel = () => {
         </div>
       </div>
       <div className="absolute top-1/2 right-0 z-10 hidden -translate-y-1/2 md:block">
-        <Button variant="circle" type="button" aria-label="Next product">
+        <button
+          type="button"
+          aria-label="Next product"
+          className="bg-navy flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-white transition-colors duration-300 hover:bg-white/85 hover:text-[#193247]"
+        >
           <ChevronRight />
-        </Button>
+        </button>
       </div>
     </div>
   );

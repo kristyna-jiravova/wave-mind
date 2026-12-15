@@ -4,7 +4,6 @@ import { useState, SubmitEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 
 import en from "../../i18n/local/en.json";
-import { Button } from "./Button";
 import { useTRPC } from "@/trpc/client";
 
 export const NewsletterForm = () => {
@@ -40,7 +39,12 @@ export const NewsletterForm = () => {
           required
           className="h-10 min-w-0 flex-1 bg-white px-4 text-[11px] text-[#526474] outline-none placeholder:text-[#7a858d]"
         />
-        <Button type="submit">{en.newsletter.subscribeButton}</Button>
+        <button
+          type="submit"
+          className="h-10 shrink-0 cursor-pointer bg-[#193247] px-5 text-[12px] text-white transition-colors duration-300 hover:bg-white/85 hover:text-[#193247]"
+        >
+          {en.newsletter.subscribeButton}
+        </button>{" "}
       </form>
 
       {subscribe.isError && (
