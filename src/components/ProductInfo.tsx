@@ -2,15 +2,10 @@ import { ColorSelector } from "@/components/ColorSelector";
 import { ProductSize } from "@/components/ProductSize";
 import { ProductQuantity } from "@/components/ProductQuantity";
 import en from "../../i18n/local/en.json";
+import { type Product } from "@/types/product";
 
 type ProductInfoProps = {
-  product: {
-    name: string;
-    price: number;
-    description: string;
-    colors: string[];
-    sizes: string[];
-  };
+  product: Pick<Product, "name" | "price" | "description" | "colors" | "sizes">;
 };
 
 export const ProductInfo = ({ product }: ProductInfoProps) => {
@@ -41,7 +36,7 @@ export const ProductInfo = ({ product }: ProductInfoProps) => {
 
       <button
         type="button"
-        className="h-12 w-full cursor-pointer rounded-lg bg-[#193247] px-6 text-sm font-medium text-white"
+        className="bg-navy h-12 w-full cursor-pointer rounded-lg px-6 text-sm font-medium text-white"
       >
         {en.product.addToBag}
       </button>

@@ -12,7 +12,7 @@ export const Carousel = () => {
         <button
           type="button"
           aria-label="Previous product"
-          className="bg-navy flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-white transition-colors duration-300 hover:bg-white/85 hover:text-[#193247]"
+          className="bg-navy hover:text-navy flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-white transition-colors duration-300 hover:bg-white/85"
         >
           <ChevronLeft />
         </button>
@@ -40,7 +40,7 @@ export const Carousel = () => {
         <button
           type="button"
           aria-label="Next product"
-          className="bg-navy flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-white transition-colors duration-300 hover:bg-white/85 hover:text-[#193247]"
+          className="bg-navy hover:text-navy flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-white transition-colors duration-300 hover:bg-white/85"
         >
           <ChevronRight />
         </button>

@@ -2,14 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 import en from "../../i18n/local/en.json";
+import { type Product } from "@/types/product";
 
 type RelatedProductsProps = {
-  products: {
-    name: string;
-    slug: string;
-    image: string;
-    price: number;
-  }[];
+  products: Pick<Product, "name" | "slug" | "image" | "price">[];
 };
 
 export const RelatedProducts = ({ products }: RelatedProductsProps) => {
@@ -31,13 +27,11 @@ export const RelatedProducts = ({ products }: RelatedProductsProps) => {
 
             <h3 className="mt-5 text-base">{product.name}</h3>
 
-            <p className="mt-4 font-semibold">
-              €{product.price.toFixed(2)}
-            </p>
+            <p className="mt-4 font-semibold">€{product.price.toFixed(2)}</p>
 
             <Link
               href={`/shop/${product.slug}`}
-              className="mt-5 w-full rounded-lg bg-navy px-4 py-2 text-center text-sm font-medium text-white lg:w-44"
+              className="bg-navy mt-5 w-full rounded-lg px-4 py-2 text-center text-sm font-medium text-white lg:w-44"
             >
               {en.relatedProducts.viewProduct}
             </Link>

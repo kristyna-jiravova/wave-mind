@@ -1,12 +1,10 @@
 import { ViewTransition } from "react";
 import Image from "next/image";
 
+import { type Product } from "@/types/product";
+
 type ProductGalleryProps = {
-  product: {
-    slug: string;
-    image: string;
-    name: string;
-  };
+  product: Pick<Product, "slug" | "image" | "name">;
 };
 
 export const ProductGallery = ({ product }: ProductGalleryProps) => {

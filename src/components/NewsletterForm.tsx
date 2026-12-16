@@ -37,14 +37,14 @@ export const NewsletterForm = () => {
           }}
           placeholder={en.newsletter.emailPlaceholder}
           required
-          className="h-10 min-w-0 flex-1 bg-white px-4 text-[11px] text-[#526474] outline-none placeholder:text-[#7a858d]"
+          className="text-navy placeholder:text-slate-gray h-10 min-w-0 flex-1 bg-white px-4 text-[11px] outline-none"
         />
         <button
           type="submit"
-          className="h-10 shrink-0 cursor-pointer bg-[#193247] px-5 text-[12px] text-white transition-colors duration-300 hover:bg-white/85 hover:text-[#193247]"
+          className="bg-navy hover:text-navy h-10 shrink-0 cursor-pointer px-5 text-[12px] text-white transition-colors duration-300 hover:bg-white/85"
         >
           {en.newsletter.subscribeButton}
-        </button>{" "}
+        </button>
       </form>
 
       {subscribe.isError && (

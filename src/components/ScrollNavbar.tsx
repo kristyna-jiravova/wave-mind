@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useState, type CSSProperties } from "react";
 
 type ScrollNavbarProps = {
   children: ReactNode;
@@ -26,12 +26,14 @@ export const ScrollNavbar = ({ children, isProductPage }: ScrollNavbarProps) => 
 
   return (
     <div
-      className="fixed top-0 z-50 flex h-16 w-full items-center px-4 backdrop-blur-sm md:h-20 md:justify-center"
-      style={{
-        backgroundColor: isProductPage
-          ? `rgba(165, 190, 205, ${opacity})`
-          : `rgba(255, 255, 255, ${opacity})`,
-      }}
+      className="fixed top-0 z-50 flex h-16 w-full items-center bg-(--bg-color) px-4 backdrop-blur-sm md:h-20 md:justify-center"
+      style={
+        {
+          "--bg-color": isProductPage
+            ? `rgba(165, 190, 205, ${opacity})`
+            : `rgba(255, 255, 255, ${opacity})`,
+        } as CSSProperties
+      }
     >
       {children}
     </div>
